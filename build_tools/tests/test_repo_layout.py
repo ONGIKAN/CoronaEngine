@@ -8,8 +8,9 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 # Frontend extensions somewhere other than the editor repo.
 WEB_SUFFIXES = (".vue", ".ts", ".css", ".html")
 # CoronaEditor ships them; vision bundles third-party web assets; build output is generated.
+# tests/fixtures/ holds sample web pages used by the test suite, not editor frontend sources.
 ALLOWED_PREFIXES = ("CoronaEditor/", "src/vision/", "build/")
-ALLOWED_PREFIXES += ("docs/", "build_tools/")
+ALLOWED_PREFIXES += ("docs/", "build_tools/", "tests/fixtures/")
 
 
 def tracked_web_sources() -> list[str]:
