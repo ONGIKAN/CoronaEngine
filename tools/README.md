@@ -2,26 +2,19 @@
 
 以下命令在仓库根目录的 PowerShell 中运行。引擎构建入口见 [build_tools/dev.py](../build_tools/dev.py)。
 
-## 编辑器源码与场景资源
-
-[pack.py](pack.py) 将 `CoronaEditor/editor/` 打包为 `.tar.gz` 源码包。
-用 `--dry-run` 预览清单，去掉该参数后生成压缩包。`-o` 的相对路径以编辑器源码目录为准。
-制作 Windows 发布包请使用 [package_editor.py](../build_tools/package_editor.py)。
-
-```powershell
-python -X utf8 tools/pack.py --dry-run
-```
+## 场景资源
 
 双击 [download_mitsuba_scenes.cmd](download_mitsuba_scenes.cmd) 下载 Mitsuba 场景到 `.workspace/downloads/mitsuba/`。
 它调用 [PowerShell 脚本](download_mitsuba_scenes.ps1) 和 `curl.exe`，中断后可重新运行以续传。
 用 `-DestinationDirectory` 指定下载目录，或用 `-ListOnly` 仅联网列出 ZIP 链接。
+编辑器 Windows 发行包由 CPack 目标 `package-editor` / `package-editor-sfx` 生成，构建入口见 [README 的编辑器发行包一节](../README.md)。
 
 ```powershell
 powershell.exe -NoProfile -File tools/download_mitsuba_scenes.ps1 -ListOnly
 ```
 
 **旧版批量采集脚本与当前前端不兼容。** [render_mitsuba_scenes.py](render_mitsuba_scenes.py) 的采集流程依赖
-`window.cefQuery` 和 `window.coronaBridge`，当前前端使用 [window.coronaNative](../docs/cef-dynamic-bridge.md)。
+`window.cefQuery` 和 `window.coronaBridge`，当前前端使用 `window.coronaNative`。
 实验脚本仍可复用其中的 `Session.evaluate`、`confirm_thermal_protection` 和 `read_capture` 等辅助接口。
 
 ## 检查本机前端

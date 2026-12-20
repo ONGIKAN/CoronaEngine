@@ -269,6 +269,5 @@ CMake 包（位于 `.workspace/horizon-package/<配置>/prefix`），随后
 
 可复用脚本放入 `tools/`，构建专用脚本放入 `build_tools/`。Mitsuba 下载入口为
 `tools/download_mitsuba_scenes.cmd`，默认下载到 `.workspace/downloads/mitsuba/`。
-批量出图入口为 `tools/render_mitsuba_scenes.py`，统一使用引擎正常截图接口；参数和采样口径见
-[Mitsuba 批量截图说明](docs/mitsuba-batch-rendering.md)。
+批量出图入口为 `tools/render_mitsuba_scenes.py`，统一使用引擎正常截图接口。
 运行引擎时以可执行文件目录为工作目录，避免运行时缓存散落到仓库根目录。

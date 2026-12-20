@@ -19,8 +19,7 @@ Python 不持有场景：它调用的每个读操作都回到 C++，每个写操
 
 第三面（`CoronaEngine.script` 引擎对象模型）随脚本运行时删除；没有 submodule。
 
-`src/sdk_bridge` 在宿主初始化时就 `install()`（见
-[examples/engine/main.cpp](../examples/engine/main.cpp)），因此 Python 启动后可见全部
+`src/sdk_bridge` 在宿主初始化时就 `install()`，因此 Python 启动后可见全部
 `scene.*` / `actor.*` / `camera.*` / `model.*`。`dynamic_bindings.cpp` 把这 34 个名字按
 `.` 拆成命名空间，编辑器脚本直接 `import CoronaEngine` 即可调 `CoronaEngine.scene.create(...)`；
 `bridge.py` 是给需要 `BridgeError` 错误码的 Python 代码用的薄出口，没装桥时抛
