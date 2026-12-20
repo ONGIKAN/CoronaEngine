@@ -2,15 +2,9 @@
 
 以下命令在仓库根目录的 PowerShell 中运行。引擎构建入口见 [build_tools/dev.py](../build_tools/dev.py)。
 
-## 编辑器源码与场景资源
+## 场景资源
 
-[pack.py](pack.py) 将 `CoronaEditor/editor/` 打包为 `.tar.gz` 源码包。
-用 `--dry-run` 预览清单，去掉该参数后生成压缩包。`-o` 的相对路径以编辑器源码目录为准。
-制作 Windows 发布包请使用 [package_editor.py](../build_tools/package_editor.py)。
-
-```powershell
-python -X utf8 tools/pack.py --dry-run
-```
+编辑器 Windows 发行包由 CPack 目标生成（`package-editor` / `package-editor-sfx`），用法见主 README「编辑器发行包」。
 
 双击 [download_mitsuba_scenes.cmd](download_mitsuba_scenes.cmd) 下载 Mitsuba 场景到 `.workspace/downloads/mitsuba/`。
 它调用 [PowerShell 脚本](download_mitsuba_scenes.ps1) 和 `curl.exe`，中断后可重新运行以续传。
