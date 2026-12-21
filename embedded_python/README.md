@@ -69,7 +69,6 @@ C++ 只按名字解析这两个入口，别处不再有 C++ → Python 的调用
 - [API_OWNERSHIP.md](API_OWNERSHIP.md)：两个 Python 面的 owner 与规则。
 - [config/BOUNDARY.md](config/BOUNDARY.md)：路径与运行时配置边界。
 - [host/BOUNDARY.md](host/BOUNDARY.md)：宿主机制与原生边界。
-- [../docs/interface-contract.md](../docs/interface-contract.md)：跨层契约快照。
 
 ## 历史
 
