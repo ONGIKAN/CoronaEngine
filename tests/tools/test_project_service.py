@@ -493,9 +493,10 @@ def test_signals_route_to_the_service(engine, project):
 
 
 def test_the_registered_signal_names_are_stable():
-    # The runtime imports both services at the composition root; import them here too so the
-    # expected set does not depend on which test file pytest collected first.
+    # The runtime imports the editor services at the composition root; import them here too
+    # so the expected set does not depend on which test file pytest collected first.
     import blueprint_service  # noqa: F401
+    import ui_service  # noqa: F401
 
     editor_names = {
         "project.close", "project.create", "project.current", "project.import",
@@ -503,6 +504,7 @@ def test_the_registered_signal_names_are_stable():
         "project.actor_animation_get", "project.actor_animation_set",
         "blueprint.delete", "blueprint.get", "blueprint.list", "blueprint.render",
         "blueprint.save",
+        "ui.load", "ui.render", "ui.save",
     }
     names = set(signals.names())
     # 游戏模式的三个名字只在 GameRuntime.start() 里注册，测试顺序不同会改变全集；

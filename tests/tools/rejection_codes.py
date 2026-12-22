@@ -89,8 +89,8 @@ ALL = INFRASTRUCTURE | WINDOW | SCENE | BRIDGE
 # other code is a detail: it still rejects, but it goes to the log, not to a branch -
 # details may be renamed, merged, or moved under another code between releases.
 #
-# Adding to STABLE is a contract change: say in docs/interface-decisions.md what
-# decision the caller is supposed to make.
+# Adding to STABLE is a contract change: it names a decision the caller is
+# supposed to make (retry, reload, show a message, stop writing).
 STABLE = frozenset({
     # infrastructure
     "CONTEXT_CHANGED",        # retry after the page's context is replaced
