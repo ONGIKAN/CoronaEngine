@@ -2,8 +2,7 @@
 # corona_editor_install.cmake
 #
 # Install-time script (invoked from an install(CODE) block registered by
-# corona_install_editor_package()). It mirrors the selection rules of the old
-# build_tools/package_editor.py:
+# corona_install_editor_package()). It applies the editor package selection rules:
 #   * whitelist the deployed runtime files from the build tree;
 #   * skip debug symbols, import libraries, logs and user caches;
 #   * prune CEF locales to the shipping set unless KEEP_ALL_LOCALES is on;
