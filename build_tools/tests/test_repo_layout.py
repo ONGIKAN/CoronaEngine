@@ -12,6 +12,8 @@ ALLOWED_PREFIXES = ("CoronaEditor/", "src/vision/", "build/")
 ALLOWED_PREFIXES += ("docs/", "build_tools/")
 # Game projects own their UI page; test fixtures are project data, not editor sources.
 ALLOWED_PREFIXES += ("tests/fixtures/",)
+# System tests under tests/systems/ui ship HTML page fixtures for the CEF/HTML harness.
+ALLOWED_PREFIXES += ("tests/systems/ui/",)
 
 
 def tracked_web_sources() -> list[str]:
