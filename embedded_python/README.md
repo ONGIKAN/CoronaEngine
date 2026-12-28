@@ -19,7 +19,7 @@ main.loop()   # 在自己的线程上进入帧循环，直到宿主请求停止
 ```
 
 C++ 只按名字解析这两个入口，别处不再有 C++ → Python 的调用（见
-[python_api.cpp](../src/systems/script/python/python_api.cpp)）。
+[python_api.cpp](../src/host/script/python/python_api.cpp)）。
 
 ## 目录
 
@@ -40,7 +40,7 @@ C++ 只按名字解析这两个入口，别处不再有 C++ → Python 的调用
 - **Python 不推进帧**：`tick()` / `pump_ui()` 都由宿主线程调用；Python 的写入入队，由 DAG 边界
   落地，Python 只读已发布快照。
 - **只有一份 schema**：`bridge.py` 只按名字调已注册的动态函数，不复制参数形状；桥那一侧
-  （`src/sdk_bridge`）是唯一 owner。编辑器脚本用的 `CoronaEngine.scene.*` 同样由注册表生成。
+  （`src/host/scene_bridge`）是唯一 owner。编辑器脚本用的 `CoronaEngine.scene.*` 同样由注册表生成。
 - **端到端验证**：`CoronaEngine` 命名空间与 C++ 动态函数表除了静态名字守卫，还有
   [tests/sdk/test_python_sdk_smoke.cpp](../tests/sdk/test_python_sdk_smoke.cpp) 跑真实引擎 +
   嵌入式 CPython，用 `CoronaEngine.scene.create(...)` 建场景/建 Actor 并回读。
@@ -69,7 +69,6 @@ C++ 只按名字解析这两个入口，别处不再有 C++ → Python 的调用
 - [API_OWNERSHIP.md](API_OWNERSHIP.md)：两个 Python 面的 owner 与规则。
 - [config/BOUNDARY.md](config/BOUNDARY.md)：路径与运行时配置边界。
 - [host/BOUNDARY.md](host/BOUNDARY.md)：宿主机制与原生边界。
-- [../docs/interface-contract.md](../docs/interface-contract.md)：跨层契约快照。
 
 ## 历史
 
