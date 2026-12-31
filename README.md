@@ -231,8 +231,8 @@ target_link_libraries(app PRIVATE corona::sdk)
 - 共享 SDK 包只安装纯 C ABI 头 `include/CoronaEngineC.h`（`ce_*` 符号）、导入库和共享库，供外部原生宿主和
   FFI 直接使用；共享 `corona_sdk.dll` 只导出 `ce_*` 符号，不安装 `CoronaEngine.h` 或 `ktm` 头。
   仓库的公开 `include/` 目录也只保留这一个 C ABI 头；C++ SDK 头位于 `src/sdk/CoronaEngine.h`，只在树内使用。
-  接口、句柄和缓冲区的所有权规则见头文件注释；完整的 C++ 方法到 C ABI 覆盖表和接口契约见
-  [docs/c-abi-reference.md](docs/c-abi-reference.md)，也随共享包安装到 `share/doc/corona-sdk/`。
+  接口、句柄和缓冲区的所有权规则见公开 C ABI 头 `include/CoronaEngineC.h` 的注释；当前没有独立的
+  C ABI 覆盖表或接口契约文档。
   当前 C ABI 覆盖引擎生命周期、场景、Actor、相机和模型，以及 Actor 力学/移动/IK/矩阵/材质与外观/动画、
   场景环境/音频/截图/触发器、相机视图/投影/视觉设置和场景查询接口。
   C ABI 实现只随共享 `corona_sdk.dll` 提供，静态 SDK 不承诺 C ABI。
